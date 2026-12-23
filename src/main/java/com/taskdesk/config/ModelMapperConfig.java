@@ -1,0 +1,29 @@
+
+package com.taskdesk.config;
+
+import com.taskdesk.dto.CreateCommentRequest;
+import com.taskdesk.model.Comment;
+
+import org.modelmapper.ModelMapper;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class ModelMapperConfig {
+
+    @Bean
+    public ModelMapper modelMapper() {
+
+        ModelMapper modelMapper = new ModelMapper();
+
+        modelMapper.createTypeMap(
+                CreateCommentRequest.class,
+                Comment.class
+        ).addMapping(
+                CreateCommentRequest::getMessage,
+                Comment::setComment
+        );
+
+        return modelMapper;
+    }
+}
